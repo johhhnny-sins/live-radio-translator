@@ -1,0 +1,99 @@
+# Live Radio Translator：在电脑上把外语电台实时转成文字，附带供 Claude 使用的 MCP 服务器
+
+![一台便携式晶体管收音机，背后是 Live Radio Translator 字样](images/banner.png)
+
+[English](README.md) · **中文** · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Română](README.ro.md)
+
+Live Radio Translator 收听网络电台，用 Whisper 在你自己的电脑上把内容转成文字。它可以直接翻译成英语。配合 Claude，你可以用自己的语言询问最近几分钟电台里说了什么。
+
+<p align="center">
+<a href="../../archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download_%28ZIP%29-17695D?style=for-the-badge&logoColor=white" alt="ZIP" height="46"></a>
+&nbsp;
+<a href="https://ko-fi.com/johhhnnysins"><img src="https://img.shields.io/badge/Buy_me_a_coffee-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="请我喝杯咖啡" height="46"></a>
+</p>
+
+> [!NOTE]
+> **早期版本 (0.1)。** 语音识别会出错，尤其是人名、数字和有背景音乐时。请不要用它获取紧急或官方信息。
+
+## 测试情况
+
+| 环境 | 结果 |
+| --- | --- |
+| 一家法语新闻电台，`small` 模型，仅使用处理器 | 得到法语文字和基本可用的英语翻译 |
+| MCP 服务器，使用测试客户端 | 成功返回转写内容 |
+| Claude Desktop、声卡音频输入、其他语言 | 未测试 |
+
+## 功能
+
+- 支持 mp3、aac 和 m3u8 音频流，中断后自动重新连接。
+- 自动识别语言，也可以用 `--language` 指定。
+- 每 15 秒输出一次文字，并标明时间。
+- 为 Claude 提供一个工具 `radio_transcript`，返回最近几分钟的文字。
+
+## 系统要求和依赖
+
+| 项目 | 是否必需 | 获取方式 |
+| --- | --- | --- |
+| Windows, macOS, Linux | 是 | 已在 Windows 11 上测试 |
+| uv | 是 | `winget install astral-sh.uv`。它会自动准备 Python 和所需的包。 |
+| Whisper 模型 | 是 | 首次运行时下载，`small` 约 0.5 GB |
+| 网络连接 | 是 | 用于收听电台 |
+| Claude Code 或 Claude Desktop | 可选 | 用于提问和翻译成其他语言 |
+
+## 快速开始
+
+![三个步骤：音频流、收听、翻译](images/steps.png)
+
+1. 用上面的命令安装 uv，然后打开一个新终端。
+2. 找到**音频流**的地址，而不是网页地址。它通常以 `.mp3`、`.aac` 或 `.m3u8` 结尾。
+3. 运行下面的第一条命令，等待模型下载完成。
+4. 需要英语时加上 `--english`。需要其他语言时，用最后一条命令把它连接到 Claude Code，然后问：“最近 10 分钟电台里说了什么？”
+
+## 如何保护你的数据
+
+- 声音在你的电脑上处理，不会保存。
+- 文字只存在内存中，关闭程序后就会消失。
+- 如果使用 Claude，它请求的文字会发送给 Claude。
+- 只收听你有权使用的电台和音频，不要转载其内容。
+
+## 命令行
+
+```powershell
+git clone https://github.com/johhhnny-sins/live-radio-translator
+cd live-radio-translator
+uv run radio.py --url https://example.com/live.mp3
+uv run radio.py --url https://example.com/live.mp3 --english
+uv run radio.py --url https://example.com/live.mp3 --language bg --model medium
+uv run radio.py --devices
+claude mcp add live-radio -- uv run "C:\path\to\radio.py" --url https://example.com/live.mp3 --mcp
+```
+
+模型从快到准：`tiny`、`base`、`small`、`medium`、`large-v3`。文字至少会延迟 15 秒。
+
+## 配合 Claude Code、Codex 或其他 AI 命令行工具使用
+
+[`AGENTS.md`](AGENTS.md) 会告诉 AI 如何安全操作。在克隆的文件夹中打开你的工具，然后粘贴：
+
+> 阅读 AGENTS.md。播放这个地址的电台，等出现前几行文字后，用我的语言告诉我他们在谈什么：
+
+## 常见问题
+
+**跟不上电台的速度怎么办？** 换用更小的模型：`--model base`。
+
+**文字不准确怎么办？** 用 `--language` 指定语言，并试试 `--model medium`。
+
+**能翻译成我的语言吗？** Whisper 只能翻译成英语。Claude 可以把文字翻译成其他语言。
+
+**需要显卡吗？** 不需要，用处理器即可运行。
+
+## 参与贡献
+
+请提交 [issue](../../issues)，写明音频流地址、语言和看到的提示。
+
+有问题或想法？欢迎到 [Discussions](../../discussions) 交流。
+
+## 许可证
+
+[PolyForm Noncommercial 1.0.0](LICENSE)。 非商业用途免费。商业用途请先通过 [issue](../../issues) 联系。 本项目为独立项目，与 OpenAI, Anthropic, RFI 无关。使用风险由你自行承担。
+
+横幅中的两张照片来自 Pixabay（[主图](https://pixabay.com/photos/transistor-radio-receiver-portable-2666935/)、[竖起大拇指的手](https://pixabay.com/photos/hand-finger-like-arm-thumbs-up-5983039/)），仍适用 [Pixabay 内容许可](https://pixabay.com/service/license-summary/)。

@@ -1,0 +1,99 @@
+# Live Radio Translator: radio extranjera a texto en tu PC, con servidor MCP para Claude
+
+![Una radio portátil de transistores delante de las palabras Live Radio Translator](images/banner.png)
+
+[English](README.md) · [中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · **Español** · [العربية](README.ar.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Română](README.ro.md)
+
+Live Radio Translator escucha una emisora de internet y escribe lo que se dice, con Whisper y en tu propio ordenador. Puede traducir al inglés por sí solo. Con Claude, puedes preguntar en tu idioma qué se ha dicho en los últimos minutos.
+
+<p align="center">
+<a href="../../archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download_%28ZIP%29-17695D?style=for-the-badge&logoColor=white" alt="ZIP" height="46"></a>
+&nbsp;
+<a href="https://ko-fi.com/johhhnnysins"><img src="https://img.shields.io/badge/Buy_me_a_coffee-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Invítame a un café" height="46"></a>
+</p>
+
+> [!NOTE]
+> **Versión inicial (0.1).** El reconocimiento de voz se equivoca, sobre todo con nombres, cifras y música de fondo. No te fíes de él para información urgente u oficial.
+
+## Qué se ha probado
+
+| Configuración | Resultado |
+| --- | --- |
+| Una emisora de noticias en francés, modelo `small`, solo con el procesador | Texto en francés y una traducción al inglés aprovechable |
+| El servidor MCP, con un cliente de prueba | Devolvió la transcripción |
+| Claude Desktop, entrada de audio de la tarjeta de sonido, otros idiomas | Sin probar |
+
+## Qué hace
+
+- Se conecta a emisiones mp3, aac y m3u8, y vuelve a conectarse si se cortan.
+- Detecta el idioma o usa el que indiques con `--language`.
+- Escribe el texto cada 15 segundos, con la hora.
+- Ofrece a Claude una herramienta, `radio_transcript`, con el texto de los últimos minutos.
+
+## Requisitos y dependencias
+
+| Qué | ¿Obligatorio? | Cómo conseguirlo |
+| --- | --- | --- |
+| Windows, macOS, Linux | Sí | Probado en Windows 11 |
+| uv | Sí | `winget install astral-sh.uv`. También instala Python y los paquetes. |
+| Modelo Whisper | Sí | Se descarga la primera vez; unos 0,5 GB para `small` |
+| Conexión a internet | Sí | Para la emisión de radio |
+| Claude Code o Claude Desktop | Opcional | Para hacer preguntas y traducir a otros idiomas |
+
+## Inicio rápido
+
+![Tres pasos: emisión, escucha y traducción](images/steps.png)
+
+1. Instala uv con el comando de arriba y abre una terminal nueva.
+2. Busca la dirección de la **emisión**, no la de la página web. Suele terminar en `.mp3`, `.aac` o `.m3u8`.
+3. Ejecuta el primer comando de abajo y espera a que se descargue el modelo.
+4. Añade `--english` para el inglés. Para otro idioma, conecta la herramienta a Claude Code con el último comando y pregunta: «¿Qué se ha dicho en la radio en los últimos 10 minutos?»
+
+## Qué protege tus datos
+
+- El sonido se procesa en tu ordenador y no se guarda.
+- El texto queda en memoria y desaparece al cerrar el programa.
+- Si usas Claude, el texto que pida se envía a Claude.
+- Escucha solo emisoras y audio que tengas permiso para usar, y no vuelvas a publicar su contenido.
+
+## Línea de comandos
+
+```powershell
+git clone https://github.com/johhhnny-sins/live-radio-translator
+cd live-radio-translator
+uv run radio.py --url https://example.com/live.mp3
+uv run radio.py --url https://example.com/live.mp3 --english
+uv run radio.py --url https://example.com/live.mp3 --language bg --model medium
+uv run radio.py --devices
+claude mcp add live-radio -- uv run "C:\path\to\radio.py" --url https://example.com/live.mp3 --mcp
+```
+
+Modelos, del más rápido al más preciso: `tiny`, `base`, `small`, `medium`, `large-v3`. El texto llega con al menos 15 segundos de retraso.
+
+## Úsalo con Claude Code, Codex u otra IA de terminal
+
+[`AGENTS.md`](AGENTS.md) le indica al agente cómo trabajar de forma segura. Abre tu herramienta en la carpeta clonada y pega:
+
+> Lee AGENTS.md. Pon la radio de esta dirección, espera las primeras líneas y dime en mi idioma de qué están hablando:
+
+## Preguntas frecuentes
+
+**Se queda atrás respecto a la radio.** Usa un modelo más pequeño: `--model base`.
+
+**El texto es incorrecto.** Indica el idioma con `--language` y prueba `--model medium`.
+
+**¿Puede traducir a mi idioma?** Whisper solo traduce al inglés. Claude puede traducir el texto a otros idiomas.
+
+**¿Necesita tarjeta gráfica?** No, funciona con el procesador.
+
+## Contribuir
+
+Abre un [issue](../../issues) con la dirección de la emisión, el idioma y el mensaje que apareció.
+
+¿Tienes una pregunta o una idea? Escríbela en [Discussions](../../discussions).
+
+## Licencia
+
+[PolyForm Noncommercial 1.0.0](LICENSE). Gratis para uso no comercial. Para uso comercial, pregunta antes en un [issue](../../issues). Proyecto independiente, sin relación con OpenAI, Anthropic, RFI. Úsalo bajo tu propia responsabilidad.
+
+El banner usa dos fotos de Pixabay ([foto principal](https://pixabay.com/photos/transistor-radio-receiver-portable-2666935/), [pulgar hacia arriba](https://pixabay.com/photos/hand-finger-like-arm-thumbs-up-5983039/)), que siguen sujetas a la [licencia de contenido de Pixabay](https://pixabay.com/service/license-summary/).

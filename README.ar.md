@@ -1,0 +1,106 @@
+<div dir="rtl">
+
+# أداة Live Radio Translator: تحويل الإذاعات الأجنبية إلى نص على حاسوبك مع خادم MCP لـ Claude
+
+![مذياع ترانزستور محمول أمام عبارة Live Radio Translator](images/banner.png)
+
+[English](README.md) · [中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · **العربية** · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Română](README.ro.md)
+
+تستمع أداة Live Radio Translator إلى إذاعة على الإنترنت وتكتب ما يُقال باستخدام Whisper على حاسوبك. يمكنها الترجمة إلى الإنجليزية وحدها. ومع Claude يمكنك أن تسأل بلغتك عمّا قيل في الدقائق الأخيرة.
+
+<p align="center">
+<a href="../../archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download_%28ZIP%29-17695D?style=for-the-badge&logoColor=white" alt="ZIP" height="46"></a>
+&nbsp;
+<a href="https://ko-fi.com/johhhnnysins"><img src="https://img.shields.io/badge/Buy_me_a_coffee-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="ادعُني إلى فنجان قهوة" height="46"></a>
+</p>
+
+> **إصدار مبكر (0.1).** يخطئ التعرف على الكلام أحيانًا، خصوصًا في الأسماء والأرقام وعند وجود موسيقى في الخلفية. لا تعتمد عليه في المعلومات العاجلة أو الرسمية.
+
+## ما الذي جرى اختباره
+
+| البيئة | النتيجة |
+| --- | --- |
+| إذاعة إخبارية فرنسية، نموذج `small`، بالمعالج فقط | نص بالفرنسية وترجمة إنجليزية مفهومة |
+| خادم MCP مع برنامج عميل للاختبار | أعاد النص المكتوب |
+| تطبيق Claude Desktop ومدخل الصوت من بطاقة الصوت واللغات الأخرى | لم تُختبر |
+
+## ماذا تفعل الأداة
+
+- تتصل ببث mp3 وaac وm3u8، وتعيد الاتصال إذا انقطع البث.
+- تتعرف على اللغة تلقائيًا أو تستخدم اللغة التي تحددها بالخيار `--language`.
+- تكتب النص كل 15 ثانية مع الوقت.
+- توفّر لـ Claude أداة واحدة هي `radio_transcript` تعيد نص الدقائق الأخيرة.
+
+## المتطلبات والاعتماديات
+
+| العنصر | ضروري؟ | كيف تحصل عليه |
+| --- | --- | --- |
+| Windows, macOS, Linux | نعم | جرى الاختبار على Windows 11 |
+| أداة uv | نعم | `winget install astral-sh.uv`. وهي تجلب Python والحزم أيضًا. |
+| نموذج Whisper | نعم | يُنزَّل عند أول تشغيل، نحو 0.5 غيغابايت لنموذج `small` |
+| اتصال بالإنترنت | نعم | لاستقبال البث |
+| تطبيق Claude Code أو Claude Desktop | اختياري | لطرح الأسئلة والترجمة إلى لغات أخرى |
+
+## البدء السريع
+
+![ثلاث خطوات: البث ثم الاستماع ثم الترجمة](images/steps.png)
+
+1. ثبّت uv بالأمر أعلاه وافتح نافذة أوامر جديدة.
+2. ابحث عن عنوان **البث** لا عنوان صفحة الويب. غالبًا ما ينتهي بـ `.mp3` أو `.aac` أو `.m3u8`.
+3. شغّل الأمر الأول أدناه وانتظر تنزيل النموذج.
+4. أضف `--english` للترجمة إلى الإنجليزية. وللغة أخرى اربط الأداة بـ Claude Code بالأمر الأخير ثم اسأل: «ماذا قيل في الإذاعة خلال آخر 10 دقائق؟»
+
+## كيف تُحمى بياناتك
+
+- يُعالَج الصوت على حاسوبك ولا يُحفظ.
+- يبقى النص في الذاكرة فقط ويختفي عند إغلاق البرنامج.
+- إذا استخدمت Claude فإن النص الذي يطلبه يُرسل إلى Claude.
+- استمع فقط إلى الإذاعات والمصادر المسموح لك باستخدامها، ولا تُعد نشر محتواها.
+
+## سطر الأوامر
+
+<div dir="ltr">
+
+```powershell
+git clone https://github.com/johhhnny-sins/live-radio-translator
+cd live-radio-translator
+uv run radio.py --url https://example.com/live.mp3
+uv run radio.py --url https://example.com/live.mp3 --english
+uv run radio.py --url https://example.com/live.mp3 --language bg --model medium
+uv run radio.py --devices
+claude mcp add live-radio -- uv run "C:\path\to\radio.py" --url https://example.com/live.mp3 --mcp
+```
+
+</div>
+
+النماذج من الأسرع إلى الأدق: `tiny` ثم `base` ثم `small` ثم `medium` ثم `large-v3`. يصل النص متأخرًا 15 ثانية على الأقل.
+
+## الاستخدام مع Claude Code أو Codex أو أداة ذكاء اصطناعي أخرى
+
+يشرح الملف [`AGENTS.md`](AGENTS.md) للوكيل كيف يعمل بأمان. افتح أداتك داخل المجلد المستنسخ والصق ما يلي:
+
+> اقرأ الملف AGENTS.md. شغّل الإذاعة من هذا العنوان وانتظر الأسطر الأولى، ثم أخبرني بلغتي عمّا يتحدثون:
+
+## الأسئلة الشائعة
+
+**ماذا أفعل إذا تأخرت عن البث؟** استخدم نموذجًا أصغر: `--model base`.
+
+**ماذا أفعل إذا كان النص خاطئًا؟** حدّد اللغة بالخيار `--language` وجرّب `--model medium`.
+
+**هل يمكنها الترجمة إلى لغتي؟** نموذج Whisper يترجم إلى الإنجليزية فقط، ويستطيع Claude ترجمة النص إلى لغات أخرى.
+
+**هل تحتاج إلى بطاقة رسومات؟** لا، تعمل على المعالج.
+
+## المساهمة
+
+افتح [issue](../../issues) واذكر عنوان البث واللغة والرسالة التي ظهرت.
+
+لديك سؤال أو فكرة؟ اكتب في [Discussions](../../discussions).
+
+## الترخيص
+
+رخصة [PolyForm Noncommercial 1.0.0](LICENSE). مجاني للاستخدام غير التجاري. للاستخدام التجاري، اسأل أولًا عبر [issue](../../issues). مشروع مستقل لا علاقة له بـ OpenAI, Anthropic, RFI. الاستخدام على مسؤوليتك.
+
+صورتا اللافتة ([الصورة الرئيسية](https://pixabay.com/photos/transistor-radio-receiver-portable-2666935/) و[يد بإبهام مرفوع](https://pixabay.com/photos/hand-finger-like-arm-thumbs-up-5983039/)) من Pixabay، وتبقيان خاضعتين لـ[رخصة محتوى Pixabay](https://pixabay.com/service/license-summary/).
+
+</div>
