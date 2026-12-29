@@ -15,6 +15,8 @@ Live Radio Translator listens to an internet radio stream and writes down what i
 > [!NOTE]
 > **Early version (0.1).** Speech recognition makes mistakes, mostly with names, numbers and music in the background. Do not rely on it for urgent or official information.
 
+![Demo: Live Radio Translator](images/demo.gif)
+
 ## What has been tested
 
 | Setup | Status |

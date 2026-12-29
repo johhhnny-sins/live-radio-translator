@@ -15,6 +15,8 @@ Live Radio Translator écoute une radio en ligne et écrit ce qui est dit, avec 
 > [!NOTE]
 > **Première version (0.1).** La reconnaissance vocale fait des erreurs, surtout sur les noms, les chiffres et quand il y a de la musique. Ne vous y fiez pas pour des informations urgentes ou officielles.
 
+![Démonstration: Live Radio Translator](images/demo.gif)
+
 ## Ce qui a été testé
 
 | Configuration | Résultat |

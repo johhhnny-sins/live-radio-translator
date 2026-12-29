@@ -15,6 +15,8 @@ Live Radio Translator ascultă un post de radio online și scrie ce se spune, cu
 > [!NOTE]
 > **Versiune timpurie (0.1).** Recunoașterea vocii greșește, mai ales la nume, la cifre și când e muzică pe fundal. Nu te baza pe ea pentru informații urgente sau oficiale.
 
+![Demo: Live Radio Translator](images/demo.gif)
+
 ## Ce s-a testat
 
 | Configurație | Rezultat |

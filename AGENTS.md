@@ -24,4 +24,5 @@ This repo turns a live radio stream into text on the user's computer, with Whisp
 ## Editing this repo
 
 - `radio.py` is the whole tool. In MCP mode only the protocol may write to stdout. Tests: `uv run --with numpy tests/test_radio.py`.
+- `images/demo.gif` is a 10 to 15 second recording of real output. Record it again when the output changes.
 - “More free tools” lists the author’s other public tools. When a new one is published, add it here, in all 9 languages.

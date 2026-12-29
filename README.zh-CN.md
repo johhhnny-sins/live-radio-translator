@@ -15,6 +15,8 @@ Live Radio Translator 收听网络电台，用 Whisper 在你自己的电脑上�
 > [!NOTE]
 > **早期版本 (0.1)。** 语音识别会出错，尤其是人名、数字和有背景音乐时。请不要用它获取紧急或官方信息。
 
+![演示: Live Radio Translator](images/demo.gif)
+
 ## 测试情况
 
 | 环境 | 结果 |
