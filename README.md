@@ -12,6 +12,12 @@ Live Radio Translator listens to an internet radio stream and writes down what i
 <a href="https://buy.stripe.com/5kQ8wQ01hbys7MVbGQ5wI01"><img src="https://img.shields.io/badge/Leave_a_tip-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Leave a tip" height="46"></a>
 </p>
 
+**Why this one**
+
+- **Made for live radio**: give it the address of the stream and it starts
+- **Ask Claude about it**: a connector lets you ask what was said in the last minutes
+- **On your PC**: speech becomes text locally, and the sound is not saved
+
 > [!NOTE]
 > **Early version (0.1).** Speech recognition makes mistakes, mostly with names, numbers and music in the background. Do not rely on it for urgent or official information.
 
@@ -88,6 +94,8 @@ Models from fast to accurate: `tiny`, `base`, `small`, `medium`, `large-v3`. The
 | [LocalVocal 0.6.2](https://github.com/locaal-ai/obs-localvocal) | 100 MB download, plus OBS |
 
 Checked on 30 December 2026. Buzz has a window and also handles files and the microphone. LocalVocal is for captions in OBS. This tool is made for live radio and can connect to Claude.
+
+First text from a radio station: 6 steps here, 11 to 14 in Buzz, counted from the two official guides.
 
 ## FAQ
 

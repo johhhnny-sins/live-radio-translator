@@ -12,6 +12,12 @@ Live Radio Translator는 인터넷 라디오를 듣고, 사용자의 컴퓨터�
 <a href="https://buy.stripe.com/5kQ8wQ01hbys7MVbGQ5wI01"><img src="https://img.shields.io/badge/Leave_a_tip-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="팁 보내기" height="46"></a>
 </p>
 
+**이 도구를 고르는 이유**
+
+- **실시간 라디오용**: 스트림 주소만 넣으면 시작합니다
+- **Claude에게 질문 가능**: 커넥터로 방금 몇 분 동안 나온 내용을 물어볼 수 있습니다
+- **내 PC에서 처리**: 음성을 로컬에서 글로 바꾸며 소리는 저장하지 않습니다
+
 > [!NOTE]
 > **초기 버전(0.1)입니다.** 음성 인식은 틀릴 때가 있습니다. 특히 이름, 숫자, 배경 음악이 있을 때 그렇습니다. 긴급하거나 공식적인 정보를 확인하는 용도로 쓰지 마세요.
 
@@ -88,6 +94,8 @@ claude mcp add live-radio -- uv run "C:\path\to\radio.py" --url https://example.
 | [LocalVocal 0.6.2](https://github.com/locaal-ai/obs-localvocal) | 다운로드 100 MB, OBS 별도 |
 
 2026년 12월 30일에 확인했습니다. Buzz는 창이 있고 파일과 마이크도 처리합니다. LocalVocal은 OBS 자막용입니다. 이 도구는 실시간 라디오용이며 Claude에 연결할 수 있습니다.
+
+라디오 방송에서 첫 텍스트를 얻기까지 여기서는 6단계, Buzz에서는 11~14단계입니다(두 공식 안내서 기준).
 
 ## 자주 묻는 질문
 

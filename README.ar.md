@@ -14,6 +14,12 @@
 <a href="https://buy.stripe.com/5kQ8wQ01hbys7MVbGQ5wI01"><img src="https://img.shields.io/badge/Leave_a_tip-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="اترك إكرامية" height="46"></a>
 </p>
 
+**لماذا هذه الأداة**
+
+- **مصممة للراديو المباشر**: أعطها عنوان البث فتبدأ
+- **اسأل Claude عنه**: يتيح لك موصل أن تسأل عما قيل في الدقائق الأخيرة
+- **على حاسوبك**: يتحول الكلام إلى نص محليًا ولا يُحفظ الصوت
+
 > **إصدار مبكر (0.1).** يخطئ التعرف على الكلام أحيانًا، خصوصًا في الأسماء والأرقام وعند وجود موسيقى في الخلفية. لا تعتمد عليه في المعلومات العاجلة أو الرسمية.
 
 ![عرض توضيحي: Live Radio Translator](images/demo.gif)
@@ -93,6 +99,8 @@ claude mcp add live-radio -- uv run "C:\path\to\radio.py" --url https://example.
 | [LocalVocal 0.6.2](https://github.com/locaal-ai/obs-localvocal) | تنزيل 100 MB إضافةً إلى OBS |
 
 جرى التحقق في 30 ديسمبر 2026. توفر Buzz نافذة وتتعامل أيضًا مع الملفات والميكروفون. أداة LocalVocal مخصصة للترجمة النصية داخل OBS. صُممت هذه الأداة للراديو المباشر ويمكنها الاتصال بـ Claude.
+
+أول نص من محطة راديو: 6 خطوات هنا، ومن 11 إلى 14 في Buzz، وفق الدليلين الرسميين.
 
 ## الأسئلة الشائعة
 

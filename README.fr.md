@@ -12,6 +12,12 @@ Live Radio Translator écoute une radio en ligne et écrit ce qui est dit, avec 
 <a href="https://buy.stripe.com/5kQ8wQ01hbys7MVbGQ5wI01"><img src="https://img.shields.io/badge/Leave_a_tip-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Laisser un pourboire" height="46"></a>
 </p>
 
+**Pourquoi celui-ci**
+
+- **Fait pour la radio en direct** : donnez-lui l’adresse du flux et il démarre
+- **Interrogez Claude** : un connecteur permet de demander ce qui s’est dit ces dernières minutes
+- **Sur votre PC** : la parole devient du texte localement et le son n’est pas enregistré
+
 > [!NOTE]
 > **Première version (0.1).** La reconnaissance vocale fait des erreurs, surtout sur les noms, les chiffres et quand il y a de la musique. Ne vous y fiez pas pour des informations urgentes ou officielles.
 
@@ -88,6 +94,8 @@ Modèles, du plus rapide au plus précis : `tiny`, `base`, `small`, `medium`, `l
 | [LocalVocal 0.6.2](https://github.com/locaal-ai/obs-localvocal) | Téléchargement de 100 MB, plus OBS |
 
 Vérifié le 30 décembre 2026. Buzz a une fenêtre et traite aussi les fichiers et le micro. LocalVocal sert aux sous-titres dans OBS. Cet outil est fait pour la radio en direct et peut se connecter à Claude.
+
+Premier texte d’une station de radio : 6 étapes ici, 11 à 14 dans Buzz, d’après les deux guides officiels.
 
 ## Questions fréquentes
 

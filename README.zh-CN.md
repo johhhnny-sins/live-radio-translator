@@ -12,6 +12,12 @@ Live Radio Translator 收听网络电台，用 Whisper 在你自己的电脑上�
 <a href="https://buy.stripe.com/5kQ8wQ01hbys7MVbGQ5wI01"><img src="https://img.shields.io/badge/Leave_a_tip-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="打赏支持" height="46"></a>
 </p>
 
+**为什么选它**
+
+- **专为直播电台设计**：输入电台流地址即可开始
+- **可以向 Claude 提问**：通过连接器询问刚才几分钟说了什么
+- **在你的电脑上运行**：语音在本地转为文字，不保存声音
+
 > [!NOTE]
 > **早期版本 (0.1)。** 语音识别会出错，尤其是人名、数字和有背景音乐时。请不要用它获取紧急或官方信息。
 
@@ -88,6 +94,8 @@ claude mcp add live-radio -- uv run "C:\path\to\radio.py" --url https://example.
 | [LocalVocal 0.6.2](https://github.com/locaal-ai/obs-localvocal) | 下载 100 MB，另加 OBS |
 
 核对日期：2026 年 12 月 30 日。Buzz 有图形窗口，还能处理文件和麦克风。LocalVocal 用于在 OBS 中添加字幕。本工具专为直播电台设计，并可连接 Claude。
+
+从电台得到第一段文字：本工具需 6 步，Buzz 需 11 到 14 步（按双方官方指南统计）。
 
 ## 常见问题
 

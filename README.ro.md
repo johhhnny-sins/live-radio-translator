@@ -12,6 +12,12 @@ Live Radio Translator ascultă un post de radio online și scrie ce se spune, cu
 <a href="https://buy.stripe.com/5kQ8wQ01hbys7MVbGQ5wI01"><img src="https://img.shields.io/badge/Leave_a_tip-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Lasă un bacșiș" height="46"></a>
 </p>
 
+**De ce asta**
+
+- **Făcut pentru radio în direct**: îi dai adresa postului și pornește
+- **Îl întrebi pe Claude**: printr-un conector afli ce s-a spus în ultimele minute
+- **Pe PC-ul tău**: vorbirea devine text local, iar sunetul nu se salvează
+
 > [!NOTE]
 > **Versiune timpurie (0.1).** Recunoașterea vocii greșește, mai ales la nume, la cifre și când e muzică pe fundal. Nu te baza pe ea pentru informații urgente sau oficiale.
 
@@ -88,6 +94,8 @@ Modelele, de la rapid la precis: `tiny`, `base`, `small`, `medium`, `large-v3`. 
 | [LocalVocal 0.6.2](https://github.com/locaal-ai/obs-localvocal) | Descărcare de 100 MB, plus OBS |
 
 Verificat pe 30 decembrie 2026. Buzz are fereastră și transcrie și fișiere sau microfonul. LocalVocal e pentru subtitrări în OBS. Unealta aceasta e făcută pentru radio în direct și se poate lega la Claude.
+
+Primul text de la un post de radio: 6 pași aici, între 11 și 14 la Buzz, numărați din cele două ghiduri oficiale.
 
 ## Întrebări frecvente
 
