@@ -38,6 +38,7 @@ Live Radio Translator ascultă un post de radio online și scrie ce se spune, cu
 | --- | --- | --- |
 | Windows, macOS, Linux | Da | Testat pe Windows 11 |
 | uv | Da | `winget install astral-sh.uv`. Aduce și Python, și pachetele. |
+| Git | Da | `winget install Git.Git` |
 | Modelul Whisper | Da | Se descarcă la prima rulare, cam 0,5 GB pentru `small` |
 | Conexiune la internet | Da | Pentru fluxul radio |
 | Claude Code sau Claude Desktop | Opțional | Pentru întrebări și traducere în alte limbi |

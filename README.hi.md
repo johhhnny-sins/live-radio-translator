@@ -38,6 +38,7 @@ Live Radio Translator इंटरनेट रेडियो सुनता �
 | --- | --- | --- |
 | Windows, macOS, Linux | हाँ | Windows 11 पर जाँचा गया |
 | uv | हाँ | `winget install astral-sh.uv`। Python और पैकेज भी यही लाता है। |
+| Git | हाँ | `winget install Git.Git` |
 | Whisper मॉडल | हाँ | पहली बार चलाने पर डाउनलोड होता है, `small` लगभग 0.5 GB |
 | इंटरनेट कनेक्शन | हाँ | रेडियो स्ट्रीम के लिए |
 | Claude Code या Claude Desktop | वैकल्पिक | सवाल पूछने और दूसरी भाषाओं में अनुवाद के लिए |

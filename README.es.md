@@ -38,6 +38,7 @@ Live Radio Translator escucha una emisora de internet y escribe lo que se dice, 
 | --- | --- | --- |
 | Windows, macOS, Linux | Sí | Probado en Windows 11 |
 | uv | Sí | `winget install astral-sh.uv`. También instala Python y los paquetes. |
+| Git | Sí | `winget install Git.Git` |
 | Modelo Whisper | Sí | Se descarga la primera vez; unos 0,5 GB para `small` |
 | Conexión a internet | Sí | Para la emisión de radio |
 | Claude Code o Claude Desktop | Opcional | Para hacer preguntas y traducir a otros idiomas |

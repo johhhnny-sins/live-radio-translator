@@ -38,6 +38,7 @@ Live Radio Translator は、インターネットラジオを聞き取り、お�
 | --- | --- | --- |
 | Windows, macOS, Linux | はい | Windows 11 でテスト済み |
 | uv | はい | `winget install astral-sh.uv`。Python と必要なパッケージも用意されます。 |
+| Git | はい | `winget install Git.Git` |
 | Whisper モデル | はい | 初回起動時にダウンロード。`small` は約 0.5 GB |
 | インターネット接続 | はい | ラジオの受信に使用 |
 | Claude Code または Claude Desktop | 任意 | 質問や、英語以外への翻訳に使用 |

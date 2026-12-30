@@ -38,6 +38,7 @@ Live Radio Translator 收听网络电台，用 Whisper 在你自己的电脑上�
 | --- | --- | --- |
 | Windows, macOS, Linux | 是 | 已在 Windows 11 上测试 |
 | uv | 是 | `winget install astral-sh.uv`。它会自动准备 Python 和所需的包。 |
+| Git | 是 | `winget install Git.Git` |
 | Whisper 模型 | 是 | 首次运行时下载，`small` 约 0.5 GB |
 | 网络连接 | 是 | 用于收听电台 |
 | Claude Code 或 Claude Desktop | 可选 | 用于提问和翻译成其他语言 |

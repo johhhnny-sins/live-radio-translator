@@ -39,6 +39,7 @@
 | --- | --- | --- |
 | Windows, macOS, Linux | نعم | جرى الاختبار على Windows 11 |
 | أداة uv | نعم | `winget install astral-sh.uv`. وهي تجلب Python والحزم أيضًا. |
+| أداة Git | نعم | `winget install Git.Git` |
 | نموذج Whisper | نعم | يُنزَّل عند أول تشغيل، نحو 0.5 غيغابايت لنموذج `small` |
 | اتصال بالإنترنت | نعم | لاستقبال البث |
 | تطبيق Claude Code أو Claude Desktop | اختياري | لطرح الأسئلة والترجمة إلى لغات أخرى |

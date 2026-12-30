@@ -38,6 +38,7 @@ Live Radio Translator는 인터넷 라디오를 듣고, 사용자의 컴퓨터�
 | --- | --- | --- |
 | Windows, macOS, Linux | 필수 | Windows 11에서 테스트함 |
 | uv | 필수 | `winget install astral-sh.uv`. Python과 필요한 패키지도 함께 준비합니다. |
+| Git | 필수 | `winget install Git.Git` |
 | Whisper 모델 | 필수 | 처음 실행할 때 내려받으며 `small`은 약 0.5GB |
 | 인터넷 연결 | 필수 | 라디오 수신용 |
 | Claude Code 또는 Claude Desktop | 선택 | 질문하거나 다른 언어로 번역할 때 |
