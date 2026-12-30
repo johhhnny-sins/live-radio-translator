@@ -78,6 +78,16 @@ claude mcp add live-radio -- uv run "C:\path\to\radio.py" --url https://example.
 
 > AGENTS.md पढ़ो। इस पते वाला रेडियो शुरू करो, पहली कुछ पंक्तियाँ आने दो, फिर मेरी भाषा में बताओ कि वे किस बारे में बात कर रहे हैं:
 
+## दूसरे टूल से तुलना
+
+| टूल | Windows पर जगह |
+|---|---|
+| **Live Radio Translator** | **करीब 0.8 GB, पैकेज और मॉडल समेत** |
+| [Buzz 1.4.5](https://github.com/chidiwilliams/buzz) | 2.7 GB डाउनलोड, मॉडल अलग |
+| [LocalVocal 0.6.2](https://github.com/locaal-ai/obs-localvocal) | 100 MB डाउनलोड, OBS अलग |
+
+30 दिसंबर 2026 को जाँचा गया। Buzz में विंडो है और यह फ़ाइलें और माइक्रोफ़ोन भी सँभालता है। LocalVocal, OBS में कैप्शन के लिए है। यह टूल लाइव रेडियो के लिए है और Claude से जुड़ सकता है।
+
 ## अक्सर पूछे जाने वाले सवाल
 
 **यह रेडियो से पीछे रह जाता है।** छोटा मॉडल इस्तेमाल करें: `--model base`।

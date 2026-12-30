@@ -78,6 +78,16 @@ Models from fast to accurate: `tiny`, `base`, `small`, `medium`, `large-v3`. The
 
 > Read AGENTS.md. Start the radio at this address, wait for the first lines, then tell me in my language what they are talking about:
 
+## How it compares
+
+| Tool | Space on Windows |
+|---|---|
+| **Live Radio Translator** | **About 0.8 GB, with packages and model** |
+| [Buzz 1.4.5](https://github.com/chidiwilliams/buzz) | 2.7 GB download, plus the model |
+| [LocalVocal 0.6.2](https://github.com/locaal-ai/obs-localvocal) | 100 MB download, plus OBS |
+
+Checked on 30 December 2026. Buzz has a window and also handles files and the microphone. LocalVocal is for captions in OBS. This tool is made for live radio and can connect to Claude.
+
 ## FAQ
 
 **It falls behind the radio.** Use a smaller model: `--model base`.

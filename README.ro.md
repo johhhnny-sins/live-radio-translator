@@ -78,6 +78,16 @@ Modelele, de la rapid la precis: `tiny`, `base`, `small`, `medium`, `large-v3`. 
 
 > Citește AGENTS.md. Pornește radioul de la adresa asta, așteaptă primele rânduri, apoi spune-mi în limba mea despre ce vorbesc:
 
+## Față de alte programe
+
+| Unealtă | Spațiu pe Windows |
+|---|---|
+| **Live Radio Translator** | **Cam 0,8 GB, cu pachete și model** |
+| [Buzz 1.4.5](https://github.com/chidiwilliams/buzz) | Descărcare de 2,7 GB, plus modelul |
+| [LocalVocal 0.6.2](https://github.com/locaal-ai/obs-localvocal) | Descărcare de 100 MB, plus OBS |
+
+Verificat pe 30 decembrie 2026. Buzz are fereastră și transcrie și fișiere sau microfonul. LocalVocal e pentru subtitrări în OBS. Unealta aceasta e făcută pentru radio în direct și se poate lega la Claude.
+
 ## Întrebări frecvente
 
 **Rămâne în urma radioului.** Folosește un model mai mic: `--model base`.

@@ -78,6 +78,16 @@ Modelos, del más rápido al más preciso: `tiny`, `base`, `small`, `medium`, `l
 
 > Lee AGENTS.md. Pon la radio de esta dirección, espera las primeras líneas y dime en mi idioma de qué están hablando:
 
+## Comparación con otras herramientas
+
+| Herramienta | Espacio en Windows |
+|---|---|
+| **Live Radio Translator** | **Unos 0,8 GB, con paquetes y modelo** |
+| [Buzz 1.4.5](https://github.com/chidiwilliams/buzz) | Descarga de 2,7 GB, más el modelo |
+| [LocalVocal 0.6.2](https://github.com/locaal-ai/obs-localvocal) | Descarga de 100 MB, más OBS |
+
+Comprobado el 30 de diciembre de 2026. Buzz tiene ventana y también transcribe archivos y el micrófono. LocalVocal sirve para subtítulos en OBS. Esta herramienta es para radio en directo y puede conectarse a Claude.
+
 ## Preguntas frecuentes
 
 **Se queda atrás respecto a la radio.** Usa un modelo más pequeño: `--model base`.

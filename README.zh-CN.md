@@ -78,6 +78,16 @@ claude mcp add live-radio -- uv run "C:\path\to\radio.py" --url https://example.
 
 > 阅读 AGENTS.md。播放这个地址的电台，等出现前几行文字后，用我的语言告诉我他们在谈什么：
 
+## 与其他工具对比
+
+| 工具 | 在 Windows 上占用的空间 |
+|---|---|
+| **Live Radio Translator** | **约 0.8 GB，含依赖包和模型** |
+| [Buzz 1.4.5](https://github.com/chidiwilliams/buzz) | 下载 2.7 GB，另加模型 |
+| [LocalVocal 0.6.2](https://github.com/locaal-ai/obs-localvocal) | 下载 100 MB，另加 OBS |
+
+核对日期：2026 年 12 月 30 日。Buzz 有图形窗口，还能处理文件和麦克风。LocalVocal 用于在 OBS 中添加字幕。本工具专为直播电台设计，并可连接 Claude。
+
 ## 常见问题
 
 **跟不上电台的速度怎么办？** 换用更小的模型：`--model base`。
